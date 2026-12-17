@@ -34,7 +34,7 @@ URL and URL Table aliases download their list from a web server. In 1.1 the list
 `.tgz` or `.tar.gz` archive. Check the refresh interval for URL Table aliases and confirm the source
 is one you trust, because its content becomes firewall policy.
 
-Since 1.1.19 an HTTPS alias download verifies the server certificate by default
+Since 1.1.20 an HTTPS alias download verifies the server certificate by default
 (**System → Advanced → Firewall & NAT**, **Check certificate of aliases URLs**). A feed whose
 certificate cannot be verified, for example one signed by a private CA, is not downloaded: import the
 CA under **System → Certificates** with **Add this Certificate Authority to the Operating System
@@ -42,7 +42,7 @@ Trust Store**, or fix the feed's certificate. Turning the check off lets a
 network attacker change the alias contents. A failed or incomplete download keeps the last complete
 list and logs an error under **Status → System Logs**.
 
-Host name aliases resolve their names with `filterdns`. Since 1.1.19 an alias keeps its addresses
+Host name aliases resolve their names with `filterdns`. Since 1.1.20 an alias keeps its addresses
 when a DNS lookup fails, and is emptied only when the name really does not exist.
 
 ## Create a rule

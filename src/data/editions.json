@@ -4,7 +4,7 @@
     "label": "1.1 Stable",
     "route_prefix": "",
     "train": "1.1",
-    "release": "1.1.19",
+    "release": "1.1.20",
     "lifecycle": "supported",
     "source_sha": "4b3228d7f797adf0f42493b1bce1a427b586fe2b",
     "packages_sha": "e471cb0bd9d0ef2eb811536b3686194e197ca205",

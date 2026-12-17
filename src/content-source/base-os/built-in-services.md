@@ -64,7 +64,7 @@ Bind each one only to the interfaces that need it and restrict who can reach it:
 wrong network is an exposure. The Captive Portal default logo and colours are the FreeSense design in
 1.1; upload your own portal page under **Services → Captive Portal → File Manager** if needed.
 
-Since 1.1.19 a captive portal voucher counts once per login, so the same voucher can no longer be
+Since 1.1.20 a captive portal voucher counts once per login, so the same voucher can no longer be
 used again and again for unlimited time. The default logout page and the redirect address are
 escaped. The default `manager` user of the [SNMP agent](/packages/net-snmp/) package is read-only
 and needs its password.

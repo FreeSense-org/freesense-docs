@@ -137,7 +137,7 @@ passphrase, older backups need the old passphrase.
   [ZFS boot environments](/operations/zfs-boot-environments/). A boot environment is not a substitute
   for a configuration backup.
 
-## Changes in 1.1.19
+## Changes in 1.1.20
 
 - **Account changes end older sessions.** Disabling an account, letting it expire, changing its
   expiry date or changing its password ends the account's earlier WebUI, widget and REST API
@@ -151,4 +151,4 @@ passphrase, older backups need the old passphrase.
 - **Emergency WebUI recovery** access lasts at most 15 minutes and ends at a reboot.
 - **`config.xml`** is readable by root only, and `uploadconfig.php` is removed.
 
-See the [1.1.19 release notes](/releases/1.1.19/).
+See the [1.1.20 release notes](/releases/1.1.20/).

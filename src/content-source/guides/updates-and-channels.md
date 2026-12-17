@@ -80,13 +80,13 @@ then update to the current release as usual.
 
 The Stable channel always offers its newest release, so a system updates straight to it and never
 installs the releases in between. The number of a cancelled release candidate is never used
-again; the next candidate takes the next number. That is why 1.1.13 to 1.1.18 were never released and a
-1.1.12 system updates straight to [1.1.19](/releases/1.1.19/). The cancelled numbers are listed under
+again; the next candidate takes the next number. That is why 1.1.13 to 1.1.19 were never released and a
+1.1.12 system updates straight to [1.1.20](/releases/1.1.20/). The cancelled numbers are listed under
 [Previous 1.1 releases](/releases/previous-1.1/#withdrawn-before-release).
 
 :::tip[Before every update]
 Export a configuration backup under **Diagnostics → Backup & Restore** and keep console access.
-Read the release notes for what to check after the update: 1.1.19, for example, makes RADIUS VPN
+Read the release notes for what to check after the update: 1.1.20, for example, makes RADIUS VPN
 rules, OpenVPN OCSP checks, the SNMP default user and the Web Gateway stricter.
 :::
 

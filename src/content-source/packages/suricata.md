@@ -175,7 +175,7 @@ means Suricata can parse it, not that the policy is right.
   catalog. See [Threat Shield](/packages/threat-shield/).
 :::
 
-:::note[Changes in FreeSense 1.1.19]
+:::note[Changes in FreeSense 1.1.20]
 - The alert and file pages escape values taken from network traffic, which could otherwise run
   script in an administrator's browser. Rule download URLs are checked, command files are private
   and HA sync works (freesense-packages `dda32c6`).

@@ -1,14 +1,14 @@
 ---
 title: Previous 1.1 releases
-description: Release notes for FreeSense 1.1.0 to 1.1.12, the earlier releases of the 1.1 Stable line, and the release numbers 1.1.6 to 1.1.8 and 1.1.13 to 1.1.18 that were withdrawn before release.
+description: Release notes for FreeSense 1.1.0 to 1.1.12, the earlier releases of the 1.1 Stable line, and the release numbers 1.1.6 to 1.1.8 and 1.1.13 to 1.1.19 that were withdrawn before release.
 ---
 
 These are the release notes of the earlier 1.1 Stable releases, newest first. The current release
-is [FreeSense 1.1.19](/releases/1.1.19/); it contains every change listed here.
+is [FreeSense 1.1.20](/releases/1.1.20/); it contains every change listed here.
 
 | Release | Date | Summary |
 | --- | --- | --- |
-| 1.1.13 to 1.1.18 | 2026-11-17 to 2026-12-16 | **Withdrawn before release**, never published; included in 1.1.19 · see [below](#withdrawn-before-release) |
+| 1.1.13 to 1.1.19 | 2026-11-17 to 2026-12-17 | **Withdrawn before release**, never published; included in 1.1.20 · see [below](#withdrawn-before-release) |
 | [1.1.12](#freesense-1112) | 2026-11-01 | Two-row top bar and 1200 px default page width, notifications panel, WebUI hardening; Telegraf, ThreatShield, CrowdSec and package Configure link fixes |
 | [1.1.11](#freesense-1111) | 2026-10-23 | Supersedes 1.1.10 (same PHP 8.5.12 fix); cloud images are back, with the VMware tools |
 | [1.1.10](#freesense-1110) | 2026-10-22 | **Security patch**: PHP 8.5.12 fixes two critical remote code execution flaws (CVE-2026-109618, CVE-2026-109619); WebUI hardening; HAProxy 3.4.7; VXLAN and cloud image fixes |
@@ -25,9 +25,9 @@ Release notes for the 1.0.x line are in the [frozen 1.0 documentation](/1.0/).
 
 ## Withdrawn before release
 
-The numbers **1.1.13 to 1.1.18** were release candidates of the patch after 1.1.12. None of them
+The numbers **1.1.13 to 1.1.19** were release candidates of the patch after 1.1.12. None of them
 was finished or reached the Stable channel, so no system ever installed them. Their changes ship in
-[1.1.19](/releases/1.1.19/), and a system on 1.1.12 updates straight to 1.1.19.
+[1.1.20](/releases/1.1.20/), and a system on 1.1.12 updates straight to 1.1.20.
 
 - **1.1.13** was cancelled so that the FreeBSD pin and the package mirrors could be made again.
 - **1.1.14** was cancelled while it was building, and the evidence did not show that every
@@ -38,6 +38,9 @@ was finished or reached the Stable channel, so no system ever installed them. Th
 - **1.1.17** was cancelled while it was building; its FreeBSD pin expired in the meantime.
 - **1.1.18** was never built: its arm64 packages would have missed the security releases of
   strongSwan, OpenVPN and syslog-ng.
+- **1.1.19** failed to build the amd64 System: flashrom stopped at its configure step because `git`
+  was missing from the build environment. 1.1.20 has the same sources, FreeBSD pin and mirrors,
+  with the build fixed.
 
 The numbers **1.1.6, 1.1.7 and 1.1.8** were test builds of the next patch. Each was withdrawn
 before it was published, so no system ever installed them, and its changes ship in
