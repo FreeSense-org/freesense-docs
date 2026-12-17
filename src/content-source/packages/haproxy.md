@@ -197,3 +197,11 @@ are preserved across reloads; use **Force Service Restart** on **Settings** to s
   group of the Status menu (4ae11df).
 - HAProxy itself is 3.4.2 from FreeSense's own `net/haproxy` port.
 :::
+
+:::note[Changes in FreeSense 1.1.19]
+- The statistics page escapes values sent by visitors, which could otherwise run script in an
+  administrator's browser. The dashboard widget checks its refresh time, and changing a server from
+  the widget needs a POST request with a CSRF check (freesense-packages `036b906`, `b6eda97`,
+  `c556acb`).
+- HAProxy is 3.4.9 (`43b1fcc`).
+:::

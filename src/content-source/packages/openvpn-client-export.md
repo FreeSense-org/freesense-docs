@@ -5,9 +5,10 @@ description: Export ready-to-use client configurations and Windows installers fo
 
 The **OpenVPN Client Export** package adds a **Client Export** tab to the built-in OpenVPN pages.
 It builds client configuration files, archives, and Windows installers for users and certificates
-of a FreeSense OpenVPN remote access server. In FreeSense 1.1.0 the package is
-`FreeSense-pkg-openvpn-client-export` 1.9.10. It installs `openvpn` 2.7.7, the
-`openvpn-client-export` installer templates 2.6.17, `zip` and `7-zip`.
+of a FreeSense OpenVPN remote access server. In FreeSense 1.1.0 the package was
+`FreeSense-pkg-openvpn-client-export` 1.9.10 with the installer templates 2.6.17. Since 1.1.19 the
+Windows installers are OpenVPN 2.7.10, signed by OpenVPN Inc. The package also installs `openvpn`,
+`zip` and `7-zip`.
 
 Use it after you have a working remote access server under **VPN → OpenVPN → Servers**. It is an
 export tool only: it does not create servers, users, or certificates, and it runs no service. For
@@ -23,7 +24,7 @@ When it is installed over an older configuration, the installer converts the old
 "random local port" option to the newer **Bind mode** setting.
 
 Stable packages are published for amd64 and, starting with [1.1.1](/releases/previous-1.1/#freesense-111), arm64. The Windows installers it produces are for Windows
-clients, independent of the firewall's architecture.
+10 or later, independent of the firewall's architecture.
 
 ## Where to find it
 
@@ -104,8 +105,7 @@ Options are saved per server with **Save as default**.
 | --- | --- |
 | **Inline configuration** | Most clients, Android, OpenVPN Connect (iOS/Android) |
 | **Bundled configuration** | Archive (zip), Config file only |
-| **Windows installer** | 64-bit, 32-bit (OpenVPN 2.6.17) |
-| **Legacy Windows installer** | 10/2016/2019, 7/8/8.1/2012r2 (OpenVPN 2.4.12) |
+| **Windows installer** | 64-bit, 32-bit (OpenVPN 2.7.10; Windows 10 or later) |
 | **Viscosity (macOS and Windows)** | Viscosity bundle, Viscosity inline config |
 | **Yealink SIP handsets** | T28, T38G (1), T38G (2) / V83 |
 | **Snom SIP handsets** | SNOM |
@@ -143,7 +143,7 @@ under **Status → System Logs → OpenVPN**.
 | Client rejects the CA or certificate | Clients built on OpenSSL 3 may refuse old or weak algorithms such as SHA-1, also in the CA. Reissue with current algorithms. |
 | "The Fallback Data Encryption Algorithm for the selected server is not compatible with Legacy clients" | Change the server's fallback cipher, or do not use **Legacy client**. |
 | "Please specify an IP address or hostname" | **Host name resolution** is **Other** and **Host name** is empty. |
-| Windows 7 installer does not run | OpenVPN 2.4.8 and later need Windows 7 or later; use the legacy installer that matches the OS. |
+| No installer for Windows 7 or 8 | The legacy 2.4.12 installers were removed in 1.1.19; they are no longer supported upstream. Update the client to Windows 10 or later, or export a configuration file (with **Legacy client** for OpenVPN 2.4) and install the client yourself. |
 
 :::note[Changes in FreeSense 1.1]
 - The Client Export page was rebuilt in the FreeSense 1.1 WebUI style, with a server summary and a
@@ -151,4 +151,12 @@ under **Status → System Logs → OpenVPN**.
   message (`5768939`).
 - A call to a redirect helper that was renamed in the System was updated; the old name caused a
   PHP fatal error on export requests (`8312aa4`).
+:::
+
+:::note[Changes in FreeSense 1.1.19]
+- The Windows installers are OpenVPN 2.7.10 (64-bit and 32-bit), signed by OpenVPN Inc. They need
+  Windows 10 or later. The **Legacy Windows installer** choices (OpenVPN 2.4.12 for Windows 7, 8 and
+  older Windows 10 builds) are removed. Configuration files for older clients can still be exported
+  (freesense-packages `a6bc077`).
+- Certificate names are made safe before they are used in file names (`08f9fd4`).
 :::

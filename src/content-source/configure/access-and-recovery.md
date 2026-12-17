@@ -136,3 +136,19 @@ passphrase, older backups need the old passphrase.
 - A ZFS installation also keeps earlier boot environments; see
   [ZFS boot environments](/operations/zfs-boot-environments/). A boot environment is not a substitute
   for a configuration backup.
+
+## Changes in 1.1.19
+
+- **Account changes end older sessions.** Disabling an account, letting it expire, changing its
+  expiry date or changing its password ends the account's earlier WebUI, widget and REST API
+  sessions. Enabling the account again does not bring them back. API keys keep their own lifecycle.
+  Keep console access when you change administrator accounts.
+- **Directory logins and local names.** An LDAP or RADIUS login that uses the name of a privileged
+  local account is refused for the WebUI and XML-RPC. The local password still works.
+- **XML-RPC** accepts only root or a user with the HA sync privilege. Changing the HA sync peer or
+  user name asks for the sync password again.
+- **Deny Config Write** also stops package and system installs, removals and updates.
+- **Emergency WebUI recovery** access lasts at most 15 minutes and ends at a reboot.
+- **`config.xml`** is readable by root only, and `uploadconfig.php` is removed.
+
+See the [1.1.19 release notes](/releases/1.1.19/).

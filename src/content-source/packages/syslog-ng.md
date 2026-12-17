@@ -200,3 +200,10 @@ Saving any tab restarts or reloads syslog-ng (`HUP`) and reloads the firewall fi
   package install script is now started after the package operation finishes instead of being
   killed with the script (freesense `746b03c`).
 :::
+
+:::note[Changes in FreeSense 1.1.19]
+- Listeners accept only the UDP, TCP and TLS protocols and valid port numbers; an invalid value is
+  refused before the socket check (freesense-packages `644b2f8`). Existing valid listeners keep
+  working.
+- syslog-ng is 4.13.0 on both architectures; arm64 had 4.12.0 before (`e471cb0`).
+:::

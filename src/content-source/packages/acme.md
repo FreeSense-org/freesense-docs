@@ -111,8 +111,8 @@ ACME runs no daemon.
 | Item | Value |
 | --- | --- |
 | Renewal job | `/usr/local/pkg/acme/acme_command.sh "renewall"`, daily at 03:16 when **Scheduled renewal** is on; output goes to the system log with tag `ACME` |
-| Working files | `/tmp/acme/<certificate name>/` (`acme_issuecert.log` is the most useful log) |
-| Account registration log | `/tmp/acme/_registerkey/acme_issuecert.log` |
+| Working files | `/var/db/acme_work/<certificate name>/`, readable by root only (`acme_issuecert.log` is the most useful log); before 1.1.19 `/tmp/acme/<certificate name>/` |
+| Account registration log | `/var/db/acme_work/_registerkey/acme_issuecert.log` |
 | Written certificates | `/conf/acme/` when **Write certificates** is on |
 | Status | The **Certificates** tab tiles: Certificates, Issued, Expiring soon (30 days), Expired; per-row expiry and last renewal |
 
@@ -128,8 +128,8 @@ ACME runs no daemon.
 
 | Symptom | Cause and fix |
 | --- | --- |
-| Registration fails | Read `/tmp/acme/_registerkey/acme_issuecert.log`. Check the e-mail address and, for ZeroSSL or Google, the EAB values. |
-| Issue fails | Read the **Issue / renew output** panel or `/tmp/acme/<name>/acme_issuecert.log`. For DNS methods, check the provider credentials; for standalone methods, check the port and firewall rules. |
+| Registration fails | Read `/var/db/acme_work/_registerkey/acme_issuecert.log`. Check the e-mail address and, for ZeroSSL or Google, the EAB values. |
+| Issue fails | Read the **Issue / renew output** panel or `/var/db/acme_work/<name>/acme_issuecert.log`. For DNS methods, check the provider credentials; for standalone methods, check the port and firewall rules. |
 | Rate-limit errors | Use a staging server while testing. |
 | A service still presents the old certificate | Add a post-renew action that restarts it. |
 | A failed save left the editor in a changed state | Fixed in 1.1: a rejected save no longer changes the stored entry. |
@@ -142,4 +142,18 @@ ACME runs no daemon.
 - The **Restart Remote Service (XMLRPC)** action uses the FreeSense XMLRPC client; it was calling a
   function that does not exist (`8312aa4`).
 - The package is built only for the PHP 8.5 flavor used by FreeSense (`8fd3da9`).
+:::
+
+:::caution[Replace DNS provider credentials after updating to 1.1.19]
+Before 1.1.19 the package wrote the DNS provider credentials and the certificate's private key to
+the system log when it issued or renewed a certificate. If you send the system log to another
+server, or shared log excerpts, create new DNS provider credentials (API tokens or keys) at your
+provider, enter them in the certificate settings and revoke the old ones. To replace the private
+keys as well, issue the certificates again.
+:::
+
+:::note[Changes in FreeSense 1.1.19]
+- Secrets are no longer written to the system log: the log lists only the names of the DNS
+  settings. Work files moved from `/tmp/acme/` to `/var/db/acme_work/`, which only root can read
+  (freesense-packages `0ad6993`).
 :::

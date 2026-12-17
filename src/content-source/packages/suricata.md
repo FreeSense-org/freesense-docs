@@ -174,3 +174,11 @@ means Suricata can parse it, not that the policy is right.
 - The obsolete pfBlockerNG section that was on this page is gone: pfBlockerNG is not in the 1.1
   catalog. See [Threat Shield](/packages/threat-shield/).
 :::
+
+:::note[Changes in FreeSense 1.1.19]
+- The alert and file pages escape values taken from network traffic, which could otherwise run
+  script in an administrator's browser. Rule download URLs are checked, command files are private
+  and HA sync works (freesense-packages `dda32c6`).
+- The package requires the Suricata 8.0.8 engine with its security fixes (`d55ec95`). After
+  updating, check that Suricata starts on each interface and that the rules load.
+:::

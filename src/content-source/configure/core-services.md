@@ -82,3 +82,16 @@ certificate expires.
 - **Status → Services** shows the DHCP, DNS, and NTP services running.
 - A client on each network gets an address, resolves names, and reaches the internet.
 - **Status → System Logs** (DHCP, NTP, and system tabs) shows no repeating errors.
+
+## DNS custom configuration privileges
+
+Custom options and the Python module of the DNS Resolver, and the custom options of the DNS
+Forwarder, can give root-level control of the firewall. Since 1.1.19 they need their own
+privileges in **System → User Manager**:
+
+- **WebCfg - Services: DNS Resolver: Custom Configuration**
+- **WebCfg - Services: DNS Forwarder: Custom Configuration**
+
+Give them only to trusted administrators. A user with only the ordinary DNS Resolver or DNS
+Forwarder privilege can still save the other settings; the custom options are shown read-only and
+kept as they are. Administrators with all privileges are not affected.

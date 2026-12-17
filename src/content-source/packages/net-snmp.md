@@ -23,8 +23,9 @@ service is enough.
 Stable packages are published for amd64 and, starting with [1.1.1](/releases/previous-1.1/#freesense-111), arm64.
 
 On install, the package creates an SNMPv3 user named `manager` with a random password and
-passphrase. It also sets `manager` as the **Internal Query User**, which `snmpd` uses for its
-own monitors.
+passphrase. Since 1.1.19 that user is **Read Only** and needs its password (**Min USM Security
+Level** *Authenticated*). It is also the **Internal Query User**, which `snmpd` uses for its own
+monitors.
 
 ## Where to find it
 
@@ -74,10 +75,12 @@ This example sets up read-only SNMPv3 polling from a monitoring server at `192.1
    `snmpwalk -v3 -l authPriv -u monitor -a SHA -A '<password>' -x AES -X '<passphrase>' 192.168.1.1 system`
 
 :::caution[Secure the default manager user]
-The `manager` user is created with **Read/Write** access and **Min USM Security Level** set to
-*Unauthenticated*. The agent then grants SET access to requests that only name that user,
-without a password. Before you enable `snmpd`, change its minimum level, bind the agent to a
-management address and allow UDP 161 only from your management hosts.
+Before 1.1.19 the `manager` user was created with **Read/Write** access and **Min USM Security
+Level** *Unauthenticated*, so the agent granted SET access to any request that named that user,
+without a password. The 1.1.19 package update tightens an existing `manager` user: it needs its
+password, and it becomes read-only if its password was never changed. Still set your own password
+and passphrase, bind the agent to a management address and allow UDP 161 only from your management
+hosts.
 :::
 <!-- needs verification: whether raising the manager user's minimum level to priv affects snmpd's internal monitors (iquerySecName / agentSecName manager, defaultMonitors). -->
 
@@ -232,4 +235,12 @@ agent's bindings.
   (freesense-packages 1552781).
 - Both menu entries are in the *Monitoring* group of the **Services** menu (4ae11df).
 - The 1.1.0 Stable repository ships net-snmp 5.9.5.2, built for the FreeBSD 16.0-CURRENT base.
+:::
+
+:::note[Changes in FreeSense 1.1.19]
+- The default `manager` user is read-only and needs its password. An existing `manager` user
+  without authentication is changed to *Authenticated* when the package updates, and to **Read
+  Only** as well if it still has the generated password. If a monitoring system used `manager`
+  without a password, or used it to write values, give it a user of its own with the access it
+  needs (freesense-packages `967b535`).
 :::
