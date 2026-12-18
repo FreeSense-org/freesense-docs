@@ -36,6 +36,14 @@ integrity, and boot checks is still experimental: verification proves the artifa
 project built, not that it is suitable for production. See the
 [Development line](/releases/development/).
 
+A firewall uses the channel selected under **System → Update → Update Settings**. If no channel was
+ever saved there (for example on a firewall installed from a cloud image), it follows its own
+release line: a 1.1 firewall uses Stable, never Testing or Development. Before 1.1.21 such a
+firewall followed Development, the channel the update server marks as default. If **System →
+Update** on a 1.1 firewall offers a `1.2.0-DEVELOPMENT` version although you never chose
+Development, select **Stable** under **Update Settings**, save, and update to the current release.
+A firewall that already installed a Development build stays on 1.2.
+
 :::danger[Development is unsupported]
 Development 1.2 is experimental and intended only for testing. Keep a configuration backup and
 recovery media, and do not use it for a deployment that depends on support.
@@ -80,13 +88,13 @@ then update to the current release as usual.
 
 The Stable channel always offers its newest release, so a system updates straight to it and never
 installs the releases in between. The number of a cancelled release candidate is never used
-again; the next candidate takes the next number. That is why 1.1.13 to 1.1.19 were never released and a
-1.1.12 system updates straight to [1.1.20](/releases/1.1.20/). The cancelled numbers are listed under
+again; the next candidate takes the next number. That is why 1.1.13 to 1.1.20 were never released and a
+1.1.12 system updates straight to [1.1.21](/releases/1.1.21/). The cancelled numbers are listed under
 [Previous 1.1 releases](/releases/previous-1.1/#withdrawn-before-release).
 
 :::tip[Before every update]
 Export a configuration backup under **Diagnostics → Backup & Restore** and keep console access.
-Read the release notes for what to check after the update: 1.1.20, for example, makes RADIUS VPN
+Read the release notes for what to check after the update: 1.1.21, for example, makes RADIUS VPN
 rules, OpenVPN OCSP checks, the SNMP default user and the Web Gateway stricter.
 :::
 

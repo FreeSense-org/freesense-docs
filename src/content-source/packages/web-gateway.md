@@ -116,7 +116,7 @@ Every enabled listener must use its own port.
 | Field | What it does | Default |
 | --- | --- | --- |
 | **Policy** | **Standard access** (allow unless blocked) or **Restricted allowlist** (deny unless allowed). | Standard access |
-| **Always allowed** | Domains that are always allowed; checked first. An entry with the firewall's own name or address lets proxy clients reach the firewall (since 1.1.20). | Empty |
+| **Always allowed** | Domains that are always allowed; checked first. An entry with the firewall's own name or address lets proxy clients reach the firewall (since 1.1.21). | Empty |
 | **Blocked** | Domains blocked for HTTP and CONNECT/SNI without decryption. Active feed domains are merged in. | Empty |
 | **Blocked URL expressions** | Regular expressions on the full URL. | Empty |
 | **Blocked user agents** | Regular expressions on the User-Agent header. | Empty |
@@ -188,7 +188,7 @@ last-known-good database stays active. FreeSense ships no feeds; choose provider
 - **Transparent HTTP/HTTPS**: the package adds the NAT redirects itself, on the selected
   interfaces only. Traffic to private address ranges (RFC 1918, loopback, link-local, ULA), to
   client interface networks and to exempt destinations is not redirected.
-- **The firewall itself**: since 1.1.20 the proxy does not take clients to the firewall. Loopback
+- **The firewall itself**: since 1.1.21 the proxy does not take clients to the firewall. Loopback
   and link-local addresses, the Squid cache manager and the addresses of the firewall's internal
   interfaces are blocked. On WAN and virtual IP addresses only the WebGUI port is blocked, so a site
   published there (for example with [HAProxy](/packages/haproxy/)) keeps working. To allow access,
@@ -237,7 +237,7 @@ never writes files unless you select the confirmed regenerate action.
 | **Save and apply** reports that activation failed | Squid rejected the configuration or did not stay running. The previous files and settings were restored. Check **Diagnostics** and `/var/log/squid/cache.log`. |
 | HTTPS policy for paths or MIME types has no effect | Those rules need inspection of that destination. |
 | A banking or pinned application breaks under inspection | Add its domains to **Always splice**. |
-| Proxy clients can no longer open the firewall's WebUI or another service on the firewall | Intended since 1.1.20. Open the firewall without the proxy, or add its name or address to **Always allowed**. |
+| Proxy clients can no longer open the firewall's WebUI or another service on the firewall | Intended since 1.1.21. Open the firewall without the proxy, or add its name or address to **Always allowed**. |
 | Clients on a VPN or routed network are denied | Add the network to **Additional client networks** and allow it in the firewall. |
 
 <!-- needs verification: root cause of the Web Gateway being stopped after the upgrade-test reboot. -->
@@ -252,7 +252,7 @@ never writes files unless you select the confirmed regenerate action.
   files when opened; regeneration is a confirmed action (`5768939`).
 :::
 
-:::note[Changes in FreeSense 1.1.20]
+:::note[Changes in FreeSense 1.1.21]
 - Proxy clients can no longer reach services on the firewall itself (loopback, link-local, the
   cache manager) or the firewall's internal addresses. On WAN and virtual addresses only the WebGUI
   port is blocked. **Always allowed** can make an exception (freesense-packages `1db5d8b`,

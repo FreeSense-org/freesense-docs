@@ -6,7 +6,7 @@ description: Export ready-to-use client configurations and Windows installers fo
 The **OpenVPN Client Export** package adds a **Client Export** tab to the built-in OpenVPN pages.
 It builds client configuration files, archives, and Windows installers for users and certificates
 of a FreeSense OpenVPN remote access server. In FreeSense 1.1.0 the package was
-`FreeSense-pkg-openvpn-client-export` 1.9.10 with the installer templates 2.6.17. Since 1.1.20 the
+`FreeSense-pkg-openvpn-client-export` 1.9.10 with the installer templates 2.6.17. Since 1.1.21 the
 Windows installers are OpenVPN 2.7.10, signed by OpenVPN Inc. The package also installs `openvpn`,
 `zip` and `7-zip`.
 
@@ -143,7 +143,7 @@ under **Status → System Logs → OpenVPN**.
 | Client rejects the CA or certificate | Clients built on OpenSSL 3 may refuse old or weak algorithms such as SHA-1, also in the CA. Reissue with current algorithms. |
 | "The Fallback Data Encryption Algorithm for the selected server is not compatible with Legacy clients" | Change the server's fallback cipher, or do not use **Legacy client**. |
 | "Please specify an IP address or hostname" | **Host name resolution** is **Other** and **Host name** is empty. |
-| No installer for Windows 7 or 8 | The legacy 2.4.12 installers were removed in 1.1.20; they are no longer supported upstream. Update the client to Windows 10 or later, or export a configuration file (with **Legacy client** for OpenVPN 2.4) and install the client yourself. |
+| No installer for Windows 7 or 8 | The legacy 2.4.12 installers were removed in 1.1.21; they are no longer supported upstream. Update the client to Windows 10 or later, or export a configuration file (with **Legacy client** for OpenVPN 2.4) and install the client yourself. |
 
 :::note[Changes in FreeSense 1.1]
 - The Client Export page was rebuilt in the FreeSense 1.1 WebUI style, with a server summary and a
@@ -153,7 +153,7 @@ under **Status → System Logs → OpenVPN**.
   PHP fatal error on export requests (`8312aa4`).
 :::
 
-:::note[Changes in FreeSense 1.1.20]
+:::note[Changes in FreeSense 1.1.21]
 - The Windows installers are OpenVPN 2.7.10 (64-bit and 32-bit), signed by OpenVPN Inc. They need
   Windows 10 or later. The **Legacy Windows installer** choices (OpenVPN 2.4.12 for Windows 7, 8 and
   older Windows 10 builds) are removed. Configuration files for older clients can still be exported

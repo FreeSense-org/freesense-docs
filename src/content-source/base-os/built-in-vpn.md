@@ -46,7 +46,7 @@ certificate under **System → Certificates → Revocation** and select that rev
 ### Per-user rules from RADIUS
 
 A RADIUS server can send firewall rules for each VPN user (Cisco-AVPair ACLs), for OpenVPN and IPsec
-users. FreeSense adds them while the user is connected. From 1.1.20 these rules are applied again:
+users. FreeSense adds them while the user is connected. From 1.1.21 these rules are applied again:
 in earlier 1.1 releases they were silently left out, so every VPN user got only the rules on the VPN
 interface. A login whose rules cannot be read is refused. After updating, check that the rules
 from your RADIUS server do what you expect.
@@ -54,7 +54,7 @@ from your RADIUS server do what you expect.
 ### OCSP for OpenVPN
 
 When an OpenVPN server checks client certificates with OCSP, only a verified and current "good"
-answer lets the client in (since 1.1.20). An answer that cannot be verified, is out of date, or is
+answer lets the client in (since 1.1.21). An answer that cannot be verified, is out of date, or is
 not "good" refuses the login. Make sure the OCSP responder is reachable from the firewall and
 answers with current data.
 
@@ -66,7 +66,7 @@ answers with current data.
 - OpenVPN tunnel and remote networks, IPv4 and IPv6, are now included in the firewall's internal
   list of VPN networks (they were missing because of a wrong configuration path).
 
-## Changes in 1.1.20
+## Changes in 1.1.21
 
 - Per-user firewall rules from a RADIUS server are applied again, and a login with rules that cannot
   be read is refused (freesense `18069fe8`).

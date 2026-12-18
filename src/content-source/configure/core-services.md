@@ -86,7 +86,7 @@ certificate expires.
 ## DNS custom configuration privileges
 
 Custom options and the Python module of the DNS Resolver, and the custom options of the DNS
-Forwarder, can give root-level control of the firewall. Since 1.1.20 they need their own
+Forwarder, can give root-level control of the firewall. Since 1.1.21 they need their own
 privileges in **System → User Manager**:
 
 - **WebCfg - Services: DNS Resolver: Custom Configuration**

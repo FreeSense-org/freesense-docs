@@ -18,8 +18,8 @@ the next number.
 
 | Release | Date | Notes |
 | --- | --- | --- |
-| 1.1.20 | RELEASE_DATE | [Release notes](/releases/1.1.20/) · **Security release**: fixes from the security review of 2026-12-16 (RADIUS VPN rules, OpenVPN OCSP, SNMP, Web Gateway, ACME, captive portal), PHP 8.5.13, FreeBSD snapshot of 2026-12-14; check the behaviour changes after updating |
-| 1.1.13 to 1.1.19 | | **Withdrawn before release**, never published; included in 1.1.20 · see [Previous 1.1 releases](/releases/previous-1.1/#withdrawn-before-release) |
+| 1.1.21 | 2026-12-18 | [Release notes](/releases/1.1.21/) · **Security release**: fixes from the security review of 2026-12-16 (RADIUS VPN rules, OpenVPN OCSP, SNMP, Web Gateway, ACME, captive portal), PHP 8.5.14, FreeBSD snapshot of 2026-12-14; 1.1 firewalls stay on Stable when no channel was saved; check the behaviour changes after updating |
+| 1.1.13 to 1.1.20 | | **Withdrawn before release**, never published; included in 1.1.21 · see [Previous 1.1 releases](/releases/previous-1.1/#withdrawn-before-release) |
 | 1.1.12 | 2026-11-01 | [Release notes](/releases/previous-1.1/#freesense-1112) · Two-row top bar and 1200 px default page width, notifications panel, WebUI hardening; Telegraf, ThreatShield, CrowdSec and package Configure link fixes |
 | 1.1.11 | 2026-10-23 | [Release notes](/releases/previous-1.1/#freesense-1111) · Supersedes 1.1.10 (same PHP 8.5.12 fix); cloud images are back, with the VMware tools |
 | 1.1.10 | 2026-10-22 | [Release notes](/releases/previous-1.1/#freesense-1110) · **Security patch**: PHP 8.5.12 fixes two critical remote code execution flaws (CVE-2026-109618, CVE-2026-109619); WebUI hardening; HAProxy 3.4.7; VXLAN and cloud image fixes |

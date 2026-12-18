@@ -4,7 +4,7 @@ description: Run a RADIUS server on FreeSense with the freeradius3 package for W
 ---
 
 The **FreeRADIUS** package (`FreeSense-pkg-freeradius3` 0.16.4) runs FreeRADIUS 3.x (`radiusd`;
-1.1.0 shipped FreeRADIUS 3.2.10, 1.1.20 ships 3.2.11) on the firewall and manages it from the
+1.1.0 shipped FreeRADIUS 3.2.10, 1.1.21 ships 3.2.11) on the firewall and manages it from the
 WebUI. Use it when access points, switches, VPN servers or the captive portal need a RADIUS
 server: 802.1X / WPA-Enterprise with EAP (PEAP, TTLS, TLS), MAC authentication, accounting, and
 per-user attributes such as VLAN assignment, session limits, bandwidth limits and one-time
@@ -230,7 +230,7 @@ with credentials. The sync pushes the FreeRADIUS settings to the listed peers.
 - **FreeRADIUS** is listed in the *Security* group of the 1.1 Services menu (4ae11df).
 :::
 
-:::note[Changes in FreeSense 1.1.20]
+:::note[Changes in FreeSense 1.1.21]
 - FreeRADIUS 3.2.11 fixes a critical use-after-free in EAP-TTLS that could be triggered without a
   login. Update the package.
 - FreeRADIUS 3.2.11 no longer supports Microsoft Statement of Health (SoH), so the **Microsoft
