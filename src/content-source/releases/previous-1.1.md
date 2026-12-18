@@ -25,26 +25,12 @@ Release notes for the 1.0.x line are in the [frozen 1.0 documentation](/1.0/).
 
 ## Withdrawn before release
 
-The numbers **1.1.13 to 1.1.20** were release candidates of the patch after 1.1.12. None of them
-was released or reached the Stable channel, so no system ever installed them. Their changes ship in
-[1.1.21](/releases/1.1.21/), and a system on 1.1.12 updates straight to 1.1.21.
-
-- **1.1.13** was cancelled so that the FreeBSD pin and the package mirrors could be made again.
-- **1.1.14** was cancelled while it was building, and the evidence did not show that every
-  architecture had stopped before it compiled anything, so the number was not kept.
-- **1.1.15** failed to apply the OpenZFS source patch on both architectures.
-- **1.1.16** failed to publish its arm64 System packages: the build took longer than its upload
-  credential lasted.
-- **1.1.17** was cancelled while it was building; its FreeBSD pin expired in the meantime.
-- **1.1.18** was never built: its arm64 packages would have missed the security releases of
-  strongSwan, OpenVPN and syslog-ng.
-- **1.1.19** failed to build the amd64 System: flashrom stopped at its configure step because `git`
-  was missing from the build environment. 1.1.20 had the same sources, FreeBSD pin and mirrors,
-  with the build fixed.
-- **1.1.20** was built and passed its upgrade test, but was replaced before release so that it could
-  carry PHP 8.5.14, released the day before, and two fixes found in that test: firewalls without
-  a saved update channel followed Development, and other users saw a configuration error when
-  they opened a shell.
+The numbers **1.1.13 to 1.1.20** were used by release candidates of the patch after 1.1.12. None of
+them reached the Stable channel, so no system ever installed them. Their changes ship in
+[1.1.21](/releases/1.1.21/), and a system on 1.1.12 updates straight to 1.1.21. The
+[1.1.21 release notes](/releases/1.1.21/#why-there-was-no-1113-to-1120) explain why the numbers were
+skipped: FreeBSD changed how it ships its base system, PHP and other projects published security
+releases in quick succession, and a security review added fixes.
 
 The numbers **1.1.6, 1.1.7 and 1.1.8** were test builds of the next patch. Each was withdrawn
 before it was published, so no system ever installed them, and its changes ship in
