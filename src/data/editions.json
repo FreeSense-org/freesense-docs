@@ -19,6 +19,14 @@
     "release": "1.2.0",
     "lifecycle": "experimental"
   },
+  "next": {
+    "label": "2.0 Development",
+    "route_prefix": "/2.0",
+    "train": "2.0",
+    "release": "2.0.0",
+    "lifecycle": "experimental",
+    "content": "src/content-next"
+  },
   "frozen": {
     "label": "1.0 (frozen)",
     "route_prefix": "/1.0",

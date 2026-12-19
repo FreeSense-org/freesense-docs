@@ -8,6 +8,7 @@ const editions = JSON.parse(readFileSync(resolve(root, 'src/data/editions.json')
 const stable = editions.stable.train;
 const devel = editions.devel.train;
 const frozen = editions.frozen.train;
+const next = editions.next.train;
 
 const walk = (directory) => readdirSync(directory).flatMap((name) => {
   const fullPath = join(directory, name);
@@ -30,18 +31,18 @@ const rules = [
   },
   {
     pattern: /\bDevelopment (\d+\.\d+)(?!\.\d)/g,
-    valid: ([, train]) => train === devel,
-    reason: `Development is ${devel}`,
+    valid: ([, train]) => train === devel || train === next,
+    reason: `Development is ${devel} (or ${next})`,
   },
   {
     pattern: /\b(\d+\.\d+) Development\b/g,
-    valid: ([, train]) => train === devel,
-    reason: `Development is ${devel}`,
+    valid: ([, train]) => train === devel || train === next,
+    reason: `Development is ${devel} (or ${next})`,
   },
   {
     pattern: /(?:\]\(|href=["'])\/(\d+\.\d+)\//g,
-    valid: ([, prefix]) => [devel, frozen].includes(prefix),
-    reason: `edition links use /${devel}/ or /${frozen}/`,
+    valid: ([, prefix]) => [devel, next, frozen].includes(prefix),
+    reason: `edition links use /${devel}/, /${next}/ or /${frozen}/`,
   },
   {
     pattern: /\bCandidate\b/g,

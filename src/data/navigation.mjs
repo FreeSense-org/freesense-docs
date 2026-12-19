@@ -243,6 +243,35 @@ export const frozenNavigation = [
 ];
 
 // Every [label, slug, availableIn] entry, depth first.
+// FreeSense 2.0 Development has its own page set (src/content-next/2.0/): a fresh-install line
+// whose product differs from the shared 1.1/1.2 source.
+export const nextNavigation = [
+  {
+    label: 'FreeSense 2.0',
+    items: [
+      ['Overview', 'index'],
+      ['What works today', 'status'],
+      ['How builds are made', 'builds'],
+    ],
+  },
+  {
+    label: 'Get started',
+    items: [
+      ['Download and verify', 'getting-started/download'],
+      ['Installation', 'getting-started/installation'],
+      ['Cloud images', 'getting-started/cloud-images'],
+      ['First boot', 'getting-started/first-boot'],
+    ],
+  },
+  {
+    label: 'Help',
+    items: [
+      ['Updates', 'updates'],
+      ['Report a problem', 'help'],
+    ],
+  },
+];
+
 export function flattenNavigation(sections) {
   const entries = [];
   const walk = (items) => {

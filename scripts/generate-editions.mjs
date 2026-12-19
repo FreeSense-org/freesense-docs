@@ -13,10 +13,14 @@ const registry = JSON.parse(await readFile(resolve(root, 'src/data/editions.json
 // Maintained editions are built from the shared source plus their overrides; a
 // frozen edition is materialized only from its own snapshot under
 // src/content-frozen/<prefix>/ and never picks up shared-source edits.
-const editions = ['stable', 'devel', 'frozen'].map((name) => ({
+// A later line (2.0) has a page set of its own too, under the registry's `content`
+// tree, because its product differs from the shared source.
+const editions = ['stable', 'devel', 'next', 'frozen'].map((name) => ({
   name,
   routePrefix: registry[name].route_prefix.replace(/^\/+/, ''),
   frozen: registry[name].lifecycle === 'frozen',
+  own: registry[name].lifecycle === 'frozen' || Boolean(registry[name].content),
+  ownRoot: resolve(registry[name].content ? resolve(root, registry[name].content) : frozenRoot, registry[name].route_prefix.replace(/^\/+/, '')),
   label: registry[name].label,
 }));
 const editionPrefixes = new Set(editions.map((edition) => edition.routePrefix).filter(Boolean));
@@ -92,6 +96,11 @@ function injectFrozenBanner(content, edition) {
   return content.replace(/^---\r?\n/, `---\n${banner}`);
 }
 
+function injectNextBanner(content, edition) {
+  const banner = `banner:\n  content: 'FreeSense ${edition.label} documentation: experimental builds for labs, not for production. <a href="/">Read the Stable documentation</a>.'\n`;
+  return content.replace(/^---\r?\n/, `---\n${banner}`);
+}
+
 function injectEditUrl(content, editUrl) {
   if (/^---\r?\n/.test(content)) {
     return content.replace(/^---\r?\n/, `---\neditUrl: ${editUrl}\n`);
@@ -125,17 +134,17 @@ for (const entry of await readdir(outputRoot, { withFileTypes: true })) {
 
 let written = 0;
 for (const edition of editions) {
-  const editionSourceRoot = edition.frozen ? resolve(frozenRoot, edition.routePrefix) : sourceRoot;
-  if (edition.frozen && !existsSync(editionSourceRoot)) {
-    throw new Error(`frozen edition ${edition.name} has no snapshot at ${editionSourceRoot}`);
+  const editionSourceRoot = edition.own ? edition.ownRoot : sourceRoot;
+  if (edition.own && !existsSync(editionSourceRoot)) {
+    throw new Error(`edition ${edition.name} has no page set at ${editionSourceRoot}`);
   }
-  const editionFiles = edition.frozen ? await listSourceFiles(editionSourceRoot) : sourceFiles;
-  const editionRoots = edition.frozen ? collectDocRoots(editionFiles, editionSourceRoot) : docRoots;
+  const editionFiles = edition.own ? await listSourceFiles(editionSourceRoot) : sourceFiles;
+  const editionRoots = edition.own ? collectDocRoots(editionFiles, editionSourceRoot) : docRoots;
   for (const editionSource of editionFiles) {
     const relativePath = relative(editionSourceRoot, editionSource);
-    if (!edition.frozen && !isPublishedIn(slugOf(relativePath), edition.name)) continue;
+    if (!edition.own && !isPublishedIn(slugOf(relativePath), edition.name)) continue;
     const editionOverride = resolve(overridesRoot, edition.name, relativePath);
-    const selectedSource = !edition.frozen && existsSync(editionOverride) ? editionOverride : editionSource;
+    const selectedSource = !edition.own && existsSync(editionOverride) ? editionOverride : editionSource;
     const target = resolve(outputRoot, edition.routePrefix, relativePath);
     assertOutputPath(target);
     await mkdir(dirname(target), { recursive: true });
@@ -143,6 +152,7 @@ for (const edition of editions) {
     let content = await readFile(selectedSource, 'utf8');
     content = injectEditUrl(content, sourceEditUrl(selectedSource));
     if (edition.frozen) content = injectFrozenBanner(content, edition);
+    else if (edition.own) content = injectNextBanner(content, edition);
     content = rewriteDocumentationUrls(content, edition, editionRoots);
     content = rewriteEditionAssets(content, target);
     await writeFile(target, content, 'utf8');

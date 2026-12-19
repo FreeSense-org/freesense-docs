@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 import editions from './src/data/editions.json' with { type: 'json' };
-import { frozenNavigation, navigation } from './src/data/navigation.mjs';
+import { frozenNavigation, navigation, nextNavigation } from './src/data/navigation.mjs';
 import { cookieNoticeScript } from './src/lib/cookie-notice.mjs';
 
 const toSidebarItems = (items, edition, prefix) => items
@@ -13,6 +13,7 @@ const toSidebarItems = (items, edition, prefix) => items
       return { label: item.label, collapsed: item.collapsed, items: toSidebarItems(item.items, edition, prefix) };
     }
     const [label, slug] = item;
+    if (slug === 'index') return { label, link: `${prefix}/` };
     return prefix ? { label, link: `${prefix}/${slug}/` } : { label, slug };
   })
   // A group whose pages are all left out of this edition is not shown empty.
@@ -28,6 +29,7 @@ const editionNavigation = (sections, edition) => sections.map((section) => ({
 const sidebar = [
   { label: editions.stable.label, items: editionNavigation(navigation, 'stable') },
   { label: editions.devel.label, items: editionNavigation(navigation, 'devel') },
+  { label: editions.next.label, items: editionNavigation(nextNavigation, 'next') },
   { label: editions.frozen.label, items: editionNavigation(frozenNavigation, 'frozen') },
 ];
 

@@ -1,0 +1,53 @@
+---
+title: FreeSense 2.0 Development
+description: FreeSense 2.0 is the next FreeSense, a rewritten core on PHP 8.6 and FreeBSD 16 with signed, layered updates. Experimental amd64 builds for labs.
+template: splash
+hero:
+  title: FreeSense 2.0 Development
+  tagline: The next FreeSense, built in the open. A rewritten core on PHP 8.6 and FreeBSD 16, signed updates in layers, and a firewall that checks every change before it is applied. Experimental, for labs and virtual machines.
+  image:
+    dark: __ASSET_ROOT__/icon-white.svg
+    light: __ASSET_ROOT__/icon.svg
+  actions:
+    - text: Download and verify
+      link: /getting-started/download/
+      icon: right-arrow
+    - text: What works today
+      link: /status/
+      icon: document
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<p class="docs-edition-note"><strong>2.0 Development</strong> builds are experimental and unsupported. They are installed fresh: there is no in-place upgrade from 1.1 or 1.2. For a production firewall, use <a href="/">Stable 1.1</a>.</p>
+
+## Start here
+
+<CardGrid stagger>
+  <Card title="Download and verify" icon="download">
+    Get the newest installer ISO or cloud image and check it against its SHA-256 sum.
+    [Download →](/getting-started/download/)
+  </Card>
+  <Card title="Install from the ISO" icon="rocket">
+    The guided installer for UFS or ZFS, step by step.
+    [Installation →](/getting-started/installation/)
+  </Card>
+  <Card title="Cloud images" icon="cloud-download">
+    Preinstalled UFS or ZFS disks as raw, QCOW2 or VMDK, provisioned with cloud-init.
+    [Cloud images →](/getting-started/cloud-images/)
+  </Card>
+  <Card title="First boot" icon="laptop">
+    The console menu, the WebUI on the LAN, and signing in.
+    [First boot →](/getting-started/first-boot/)
+  </Card>
+</CardGrid>
+
+## About this line
+
+<CardGrid>
+  <LinkCard title="What works today" description="What is verified on an installed appliance, what is built but not yet tested there, and the known gaps." href="/status/" />
+  <LinkCard title="How builds are made" description="A pinned FreeBSD 16 base, our own package farm, signed repositories, and a new build after every change." href="/builds/" />
+  <LinkCard title="Updates" description="Signed update channels, boot environments, and importing a 1.2 configuration." href="/updates/" />
+  <LinkCard title="Report a problem" description="Where to report a bug or a security problem, and the build ID to include." href="/help/" />
+</CardGrid>

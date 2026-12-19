@@ -1,6 +1,10 @@
 import editions from '../data/editions.json';
 
-export const editionNames = ['stable', 'devel', 'frozen'];
+export const editionNames = ['stable', 'devel', 'next', 'frozen'];
+
+// Editions with a page set of their own (src/content-frozen, or the registry's
+// `content` tree) instead of the shared source.
+export const separateEditions = editionNames.filter((name) => editions[name].lifecycle === 'frozen' || editions[name].content);
 
 // The edition that serves a pathname: the one whose route prefix matches, or
 // Stable at the site root.

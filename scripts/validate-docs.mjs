@@ -14,12 +14,16 @@ const buildPolicy = JSON.parse(readFileSync(resolve(osBaseRoot, 'config/build-po
 const { stable_train: stableTrain, development_train: developmentTrain } = buildPolicy.release;
 const trainPattern = (train) => new RegExp(`^${train.replaceAll('.', '\\.')}\\.\\d+$`);
 
-if (manifest.schema_version !== 1 || !manifest.channels?.devel || !manifest.channels?.stable || !manifest.channels?.frozen) {
-	throw new Error('docs manifest must declare the Stable, Development, and frozen channels');
+if (manifest.schema_version !== 1 || !manifest.channels?.devel || !manifest.channels?.stable || !manifest.channels?.next || !manifest.channels?.frozen) {
+	throw new Error('docs manifest must declare the Stable, Development, 2.0 Development, and frozen channels');
 }
 if (manifest.channels.candidate) throw new Error('docs manifest must not declare the retired Candidate channel');
-if (editions.schema_version !== 2 || !editions.stable || !editions.devel || !editions.frozen) {
-	throw new Error('edition registry must declare Stable, Development, and frozen editions');
+if (editions.schema_version !== 2 || !editions.stable || !editions.devel || !editions.next || !editions.frozen) {
+	throw new Error('edition registry must declare Stable, Development, 2.0 Development, and frozen editions');
+}
+if (editions.next.train !== '2.0' || editions.next.lifecycle !== 'experimental' || !editions.next.content ||
+	!existsSync(resolve(root, editions.next.content, '2.0', 'index.mdx'))) {
+	throw new Error('the 2.0 Development edition is experimental and has its own page set with an index');
 }
 if (editions.stable.train !== stableTrain || !trainPattern(stableTrain).test(editions.stable.release) ||
 	editions.stable.lifecycle !== 'supported') {
@@ -32,7 +36,7 @@ if (editions.devel.release !== buildPolicy.release.development_version || editio
 if (editions.frozen.lifecycle !== 'frozen' || editions.frozen.train === stableTrain) {
 	throw new Error('the frozen edition must be an earlier, frozen Stable train');
 }
-const expectedRoutes = { stable: '', devel: `/${developmentTrain}`, frozen: `/${editions.frozen.train}` };
+const expectedRoutes = { stable: '', devel: `/${developmentTrain}`, next: `/${editions.next.train}`, frozen: `/${editions.frozen.train}` };
 for (const [edition, route] of Object.entries(expectedRoutes)) {
 	if (editions[edition].route_prefix !== route) {
 		throw new Error(`${edition} edition must be served at '${route || '/'}', not '${editions[edition].route_prefix}'`);

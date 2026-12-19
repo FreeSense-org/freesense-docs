@@ -1,14 +1,15 @@
 ---
 import editions from '../data/editions.json';
-import { editionForPath, editionNames, logicalPath } from '../lib/edition.mjs';
+import { editionForPath, editionNames, logicalPath, separateEditions } from '../lib/edition.mjs';
 import { isPublishedIn } from '../data/navigation.mjs';
 
 const pathname = Astro.url.pathname;
 const currentEdition = editionForPath(pathname);
-// The frozen edition has its own page set, so it links to its root.
+// The frozen and 2.0 editions have their own page sets, so they link to the other's root.
 const counterpartPath = (edition) => {
-  if (edition === 'frozen' && currentEdition !== 'frozen') return `${editions.frozen.route_prefix}/`;
-  if (currentEdition === 'frozen' && edition !== 'frozen') return `${editions[edition].route_prefix}/`;
+  if (edition !== currentEdition && (separateEditions.includes(edition) || separateEditions.includes(currentEdition))) {
+    return `${editions[edition].route_prefix}/`;
+  }
   const path = logicalPath(pathname);
   const slug = path.replace(/^\/|\/$/g, '');
   if (slug && !isPublishedIn(slug, edition)) return `${editions[edition].route_prefix}/`;
