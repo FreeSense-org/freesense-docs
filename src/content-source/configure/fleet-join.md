@@ -126,7 +126,8 @@ you can identify by serial or instance id, and lives 3 days by default (7 at mos
 ## Leave a fleet
 
 On the firewall, open **System → Central Management** and select **Leave the fleet**, or run
-`freesense-join leave`. The firewall keeps its last configuration.
+`freesense-join leave`. The firewall keeps its last configuration. The controller is not told, so
+[remove it there too](/configure/fleet/#remove-a-firewall).
 
 ## Related pages
 

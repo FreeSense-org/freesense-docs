@@ -172,6 +172,23 @@ On VMware, install the **Open VM Tools** package for guest integration (**System
 Manager**). It adds integration with the hypervisor, not firewall features. See
 [Open VM Tools](/packages/open-vm-tools/).
 
+### Several queues per adapter (multiqueue)
+
+With several queues, several CPUs share the traffic of one virtual adapter. Development 1.2 uses
+every queue the hypervisor offers, up to one per CPU, without any setting. In a Proxmox VE lab
+with 4 virtual CPUs, going from one queue to four raised 16 parallel downloads and uploads from about
+2.2 to 4.4 Gbit/s; a single connection stayed the same.
+
+1. In Proxmox VE, open the virtual machine's **Hardware → Network Device → Edit**, turn on
+   **Advanced** and set **Multiqueue** to the number of virtual CPUs.
+2. Stop and start the virtual machine; a restart inside it is not enough.
+3. Check **Interfaces → NIC Settings**: the **Queues** column shows the queues in use. **Configure**
+   takes a lower number for one adapter; `1` turns multiqueue off.
+
+ALTQ traffic shaping on virtual adapters needs a single queue and switches multiqueue off. Limiters
+work with several queues. After an update from an older version, multiqueue starts with the second
+boot.
+
 ## arm64 systems
 
 - **Generic arm64 (UEFI)**, Stable from 1.1.1 and Development: an installer image for machines with

@@ -212,6 +212,12 @@ one to follow each firewall live. **Alerts** and **Alert channels** send problem
 On the firewall, open **System → Central Management** and select **Leave the fleet**, or run
 `freesense-join leave`. It leaves the fleet and keeps its last configuration.
 
+If the fleet no longer needs the firewall, remove it on the controller too: leaving does not tell the
+controller. Open the firewall in Fleet, choose **Manage** and then **Remove from the fleet**. This also
+works for a firewall that is offline or gone. Its backups are kept or deleted as set under
+**Settings**, so download what you need first. Users and groups that Fleet made stay on the firewall;
+check them in **System → User Manager**.
+
 ## Related pages
 
 - [Add a firewall to a Fleet](/configure/fleet-join/)

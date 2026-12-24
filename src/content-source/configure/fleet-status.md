@@ -91,6 +91,11 @@ These problems were found in the lab and are fixed in the current build:
   instead of "from 1.2.0 to 1.2.0". The fix has now run against a real update: the 18 October
   rollout to build 1340 waited for each firewall, one at a time, and updated the secondary of
   the datacenter pair before its partner.
+- **Rollouts and group actions (24 December 2026):** a rollout could lose track of a running update,
+  start the next firewall too early and not pause after a failure; a scheduled reboot or update of a
+  group could stop all status checks. Both are fixed. The scheduled group reboot was tested on three
+  firewalls: one at a time, with status checks running. The rollout fix is covered by automatic tests
+  and has not run against a real update yet.
 - **HA pairs:** the state sync of a pair no longer floods the firewalls with its own packets
   (the pfsync rules are stateless and allow options), and the pair wizard names the sync network
   *encrypted* or *not encrypted* so the choice is clear.
@@ -104,8 +109,8 @@ These problems were found in the lab and are fixed in the current build:
   the *default gateway down* state are covered by unit tests only.
 - An **upstream outage** alert (many firewalls losing the internet at once) and the **unstable
   connection** alert were not triggered in the lab.
-- The **Direct** connection method (the lab controller has no internal connection point), a
-  second enrollment port, and several connection points on LAN.
+- A second enrollment port. (The **Direct** method and connection points on WAN, LAN and Tailscale at
+  the same time were tested on 24 December 2026.)
 - The **standby controller** on 1.2.
 - A rollout through a **maintenance window** or with a pause between rings (the lab rollout used
   no pause), an update that
