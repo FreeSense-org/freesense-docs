@@ -4,7 +4,8 @@ description: Release notes for FreeSense 1.1.0 to 1.1.12, the earlier releases o
 ---
 
 These are the release notes of the earlier 1.1 Stable releases, newest first. The current release
-is [FreeSense 1.1.21](/releases/1.1.21/); it contains every change listed here.
+is [FreeSense 1.1.22](/releases/1.1.22/); it contains every change listed here. The security release
+before it, [1.1.21](/releases/1.1.21/), has its own page.
 
 | Release | Date | Summary |
 | --- | --- | --- |

@@ -18,6 +18,7 @@ the next number.
 
 | Release | Date | Notes |
 | --- | --- | --- |
+| 1.1.22 | RELEASE_DATE | [Release notes](/releases/1.1.22/) · **Security fix for Threat Shield**: its firewall rules stay active after a package update, and systems that lost them get them back; two WebUI security fixes and a batch of form fixes |
 | 1.1.21 | 2026-12-18 | [Release notes](/releases/1.1.21/) · **Security release**: fixes from the security review of 2026-12-16 (RADIUS VPN rules, OpenVPN OCSP, SNMP, Web Gateway, ACME, captive portal), PHP 8.5.14, FreeBSD snapshot of 2026-12-14; 1.1 firewalls stay on Stable when no channel was saved; check the behaviour changes after updating |
 | 1.1.13 to 1.1.20 | | **Skipped**, never released; included in 1.1.21 · see [why](/releases/1.1.21/#why-there-was-no-1113-to-1120) |
 | 1.1.12 | 2026-11-01 | [Release notes](/releases/previous-1.1/#freesense-1112) · Two-row top bar and 1200 px default page width, notifications panel, WebUI hardening; Telegraf, ThreatShield, CrowdSec and package Configure link fixes |
