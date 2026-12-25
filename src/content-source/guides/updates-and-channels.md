@@ -89,8 +89,8 @@ then update to the current release as usual.
 The Stable channel always offers its newest release, so a system updates straight to it and never
 installs the releases in between. The number of a cancelled release candidate is never used
 again; the next candidate takes the next number. That is why 1.1.13 to 1.1.20 were never released and a
-1.1.12 system updates straight to [1.1.21](/releases/1.1.21/). The
-[1.1.21 release notes](/releases/1.1.21/#why-there-was-no-1113-to-1120) explain why.
+1.1.12 system updates straight to [1.1.21](/releases/previous-1.1/#freesense-1121). The
+[1.1.21 release notes](/releases/previous-1.1/#why-there-was-no-1113-to-1120) explain why.
 
 :::tip[Before every update]
 Export a configuration backup under **Diagnostics → Backup & Restore** and keep console access.

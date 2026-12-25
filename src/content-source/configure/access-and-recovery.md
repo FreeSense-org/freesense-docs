@@ -151,4 +151,4 @@ passphrase, older backups need the old passphrase.
 - **Emergency WebUI recovery** access lasts at most 15 minutes and ends at a reboot.
 - **`config.xml`** is readable by root only, and `uploadconfig.php` is removed.
 
-See the [1.1.21 release notes](/releases/1.1.21/).
+See the [1.1.21 release notes](/releases/previous-1.1/#freesense-1121).
